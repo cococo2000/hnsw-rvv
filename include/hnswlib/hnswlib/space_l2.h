@@ -80,7 +80,7 @@ L2SqrSIMDExtRVV(const void *pVect1v, const void *pVect2v, const void *qty_ptr) {
         vfloat32m1_t sqr = __riscv_vfmul_vv_f32m1(diff, diff, vl);
 
         // Accumulate the squares within the vector register
-        vec_sum_acc = __riscv_vfadd_vv_f32m1(vec_sum_acc, sqr, vl);
+        vec_sum_acc = __riscv_vfadd_vv_f32m1_tu(vec_sum_acc, vec_sum_acc, sqr, vl);
 
         // Move to the next chunk
         i += vl;
